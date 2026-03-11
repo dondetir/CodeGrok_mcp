@@ -42,8 +42,10 @@ src/codegrok_mcp/
 - **Embedding Model**: `nomic-ai/CodeRankEmbed` (768 dims, 8192 max tokens)
 - **Chunk Strategy**: Symbol-based (each function/class/method = 1 chunk)
 - **Max Chunk Size**: 4000 chars (~1000-1300 tokens)
-- **Storage**: `.codegrok/` (chromadb/ + metadata.json + memory_metadata.json)
-- **Parallelism**: CPU count - 1 workers (min 1, max 32)
+- **Storage**: `.codegrok/` (chromadb/ + metadata.json + memory_metadata.json + checkpoint.json)
+- **Parallelism**: CPU count - 1 workers (min 1, max 4 for parsing)
+- **File Batch Size**: 500 files per parse batch (memory optimization)
+- **Default Timeout**: 600s (configurable via `CODEGROK_TIMEOUT` env var or `timeout_seconds` param)
 - **Memory TTLs**: session (24h), day, week, month, permanent
 
 ## Commands
@@ -59,13 +61,22 @@ mypy src/                 # Type check
 ## Gotchas
 
 1. **State is global singleton** - `state.py` holds SourceRetriever + MemoryRetriever across MCP calls
-2. **Incremental reindex uses SHA256** - File hash comparison, not mtime
+2. **Incremental reindex uses mtime** - File modification time comparison for change detection
 3. **ChromaDB collections**: `codebase_chunks` (code) and `memories` (memory layer)
 4. **No LLM code** - Removed from parent CodeGrok; source_retriever.py has no ask/rerank methods
 5. **Tree-sitter node names vary by language** - language_configs.py normalizes them
 6. **Embedding is cached** - LRU(1000) + batch processing in embedding_service.py
 7. **Memory tags stored as CSV** - ChromaDB doesn't support list metadata; tags joined with commas
 8. **All tools require `learn` first** - Except `list_supported_languages` (static data)
+9. **discover_files respects .gitignore** - Uses `pathspec` + `os.walk()` with directory pruning; also respects nested `.gitignore` files
+10. **Indexing uses upsert** - `collection.upsert()` instead of delete-recreate; stale chunks cleaned after embedding
+11. **Checkpointing** - `.codegrok/checkpoint.json` saves progress every 1000 chunks; atomic writes via `os.replace()`; deleted on success
+12. **max_files safety limit** - `discover_files()` stops at 200K files to prevent DoS (addresses SECURITY_REVIEW HIGH-003)
+13. **Memory-optimized parsing** - Symbols converted to chunks per file batch (500 files), then freed; `gc.collect()` between batches; chunks list freed after embedding
+14. **Worker cap** - Parallel parse workers capped at `MAX_PARSE_WORKERS=4` to limit memory from tree-sitter instances
+15. **Configurable timeout** - `learn` tool has `timeout_seconds` param; also reads `CODEGROK_TIMEOUT` env var; defaults to 600s
+16. **Background indexing** - `learn` returns immediately; indexing runs in `threading.Thread(daemon=True)`; client polls `get_stats()` for progress; `IndexingStatus` in `state.py` tracks progress thread-safely
+17. **learn stateful responses** - Returns `indexing_started` (new), `indexing_in_progress` (already running), `complete` (done, clears result), or raises `ToolError` (failed, clears error for retry)
 
 ## Adding Languages
 
