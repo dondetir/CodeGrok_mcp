@@ -170,7 +170,7 @@ def list_supported_languages():
 # =============================================================================
 
 class TestToolDiscovery:
-    """Test that all 8 tools are properly exposed via MCP."""
+    """Test that all 10 tools are properly exposed via MCP."""
 
     EXPECTED_TOOLS = [
         "learn",
@@ -181,17 +181,19 @@ class TestToolDiscovery:
         "recall",
         "forget",
         "memory_stats",
+        "get_callees",
+        "get_callers",
     ]
 
     def test_all_eight_tools_registered(self):
-        """Verify all 8 tools are registered with FastMCP."""
+        """Verify all 10 tools are registered with FastMCP."""
         # Access FastMCP's internal tool registry
         registered_tools = list(mcp._tool_manager._tools.keys())
 
         for tool_name in self.EXPECTED_TOOLS:
             assert tool_name in registered_tools, f"Tool '{tool_name}' not registered"
 
-        assert len(registered_tools) == 8, f"Expected 8 tools, got {len(registered_tools)}"
+        assert len(registered_tools) == 10, f"Expected 10 tools, got {len(registered_tools)}"
 
     def test_code_search_tools_present(self):
         """Verify code search tools are registered."""
@@ -545,18 +547,18 @@ class TestProtocolToolDiscovery:
         client.stop()
 
     def test_tools_list_returns_all_eight(self, mcp_client):
-        """tools/list should return all 8 tools."""
+        """tools/list should return all 10 tools."""
         mcp_client.initialize()
         tools = mcp_client.list_tools()
 
         tool_names = [t["name"] for t in tools]
         expected = ["learn", "get_sources", "get_stats", "list_supported_languages",
-                    "remember", "recall", "forget", "memory_stats"]
+                    "remember", "recall", "forget", "memory_stats", "get_callees", "get_callers"]
 
         for name in expected:
             assert name in tool_names, f"Tool '{name}' not in tools/list response"
 
-        assert len(tools) == 8
+        assert len(tools) == 10
 
     def test_tools_have_descriptions(self, mcp_client):
         """All tools should have descriptions."""

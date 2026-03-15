@@ -128,6 +128,56 @@ class MemoryRetriever:
             except Exception:
                 pass
 
+    def _validate_references(self, references: List[str], field_name: str) -> bool:
+        """
+        Validate that referenced memory IDs exist.
+
+        Args:
+            references: List of memory IDs or symbol names to validate
+            field_name: Name of the field being validated (for logging)
+
+        Returns:
+            True if all references are valid, False otherwise (logs warnings)
+        """
+        all_valid = True
+        for ref in references:
+            # Check if it's a memory ID (UUID format)
+            if '-' in ref and len(ref) == 36:
+                try:
+                    existing = self.collection.get(ids=[ref])
+                    if not existing['ids']:
+                        self._log(f"Warning: {field_name} reference '{ref}' not found (may be a symbol name)")
+                        all_valid = False
+                except Exception:
+                    self._log(f"Warning: Could not validate {field_name} reference '{ref}'")
+                    all_valid = False
+            # Otherwise assume it's a symbol name (no validation needed)
+        return all_valid
+
+    def _mark_superseded(self, memory_id: str, superseding_id: str):
+        """
+        Mark a memory as superseded by another memory.
+
+        Args:
+            memory_id: ID of the memory being superseded
+            superseding_id: ID of the memory that supersedes it
+        """
+        try:
+            # Check if memory exists
+            existing = self.collection.get(ids=[memory_id])
+            if existing['ids']:
+                # Update metadata to mark as superseded
+                self.collection.update(
+                    ids=[memory_id],
+                    metadatas=[{
+                        'is_superseded': 'true',
+                        'superseded_by': superseding_id
+                    }]
+                )
+                self._log(f"Marked memory {memory_id[:8]}... as superseded")
+        except Exception as e:
+            self._log(f"Warning: Could not mark memory {memory_id[:8]}... as superseded: {e}")
+
     def remember(
         self,
         content: str,
@@ -135,7 +185,9 @@ class MemoryRetriever:
         tags: List[str] = None,
         ttl: str = "permanent",
         source: str = "user",
-        metadata: Dict[str, Any] = None
+        metadata: Dict[str, Any] = None,
+        related_to: List[str] = None,
+        supersedes: Optional[str] = None
     ) -> Memory:
         """
         Store a new memory with automatic embedding.
@@ -147,19 +199,36 @@ class MemoryRetriever:
             ttl: Time-to-live ("session", "day", "week", "month", "permanent")
             source: Origin of memory ("user", "agent", "auto", "import")
             metadata: Additional metadata
+            related_to: List of memory IDs or symbol names this memory relates to
+            supersedes: Memory ID that this memory supersedes (replaces/updates)
 
         Returns:
             The created Memory object
         """
+        # Generate memory ID
+        memory_id = str(uuid.uuid4())
+
+        # Validate relationships (warn if referenced IDs don't exist, but don't fail)
+        related_to_list = related_to or []
+        if related_to_list:
+            self._validate_references(related_to_list, "related_to")
+
+        if supersedes:
+            if self._validate_references([supersedes], "supersedes"):
+                # Mark the superseded memory in its metadata
+                self._mark_superseded(supersedes, memory_id)
+
         # Create memory object
         memory = Memory(
-            id=str(uuid.uuid4()),
+            id=memory_id,
             content=content,
             memory_type=MemoryType.from_string(memory_type),
             project=self.project_id,
             tags=tags or [],
             ttl=ttl,
             source=source,
+            related_to=related_to_list,
+            supersedes=supersedes,
             metadata=metadata or {}
         )
 
@@ -174,7 +243,10 @@ class MemoryRetriever:
             'created_at': memory.created_at,
             'accessed_at': memory.accessed_at,
             'ttl': memory.ttl,
-            'source': memory.source
+            'source': memory.source,
+            'related_to': ','.join(memory.related_to),  # Store as CSV
+            'supersedes': memory.supersedes or '',  # Empty string if None
+            'is_superseded': 'false'  # Track if this memory has been superseded
         }
 
         # Store in ChromaDB
@@ -202,7 +274,8 @@ class MemoryRetriever:
         tags: Optional[List[str]] = None,
         n_results: int = 5,
         time_range: Optional[str] = None,
-        min_relevance: float = 0.0
+        min_relevance: float = 0.0,
+        include_superseded: bool = False
     ) -> List[Dict[str, Any]]:
         """
         Semantically search memories.
@@ -214,9 +287,10 @@ class MemoryRetriever:
             n_results: Maximum number of results
             time_range: Optional time filter ("today", "week", "month", "all")
             min_relevance: Minimum relevance score (0.0 to 1.0)
+            include_superseded: Include memories that have been superseded (default: False)
 
         Returns:
-            List of memory results with relevance scores
+            List of memory results with relevance scores and relationship info
         """
         if self.collection.count() == 0:
             return []
@@ -249,7 +323,7 @@ class MemoryRetriever:
         try:
             results = self.collection.query(
                 query_embeddings=[query_embedding],
-                n_results=min(n_results * 2, 50),  # Over-fetch for tag/time filtering
+                n_results=min(n_results * 3, 75),  # Over-fetch for tag/time/superseded filtering
                 where=chroma_where,
                 include=["documents", "metadatas", "distances"]
             )
@@ -275,6 +349,11 @@ class MemoryRetriever:
             if relevance < min_relevance:
                 continue
 
+            # Skip superseded memories unless explicitly requested
+            is_superseded = metadata.get('is_superseded', 'false') == 'true'
+            if is_superseded and not include_superseded:
+                continue
+
             # Apply time_range filter (post-filter - ChromaDB date ops are limited)
             if time_cutoff:
                 created_str = metadata.get('created_at', '')
@@ -292,15 +371,31 @@ class MemoryRetriever:
                 if not stored_tags.intersection(set(tags)):
                     continue
 
-            memories.append({
+            # Parse relationship fields
+            related_to_str = metadata.get('related_to', '')
+            related_to = [r.strip() for r in related_to_str.split(',') if r.strip()]
+
+            supersedes = metadata.get('supersedes', '')
+            supersedes = supersedes if supersedes else None
+
+            memory_result = {
                 'id': id_,
                 'content': doc,
                 'memory_type': metadata.get('memory_type'),
                 'tags': metadata.get('tags', '').split(',') if metadata.get('tags') else [],
                 'created_at': metadata.get('created_at'),
                 'relevance': round(relevance, 3),
-                'source': metadata.get('source', 'unknown')
-            })
+                'source': metadata.get('source', 'unknown'),
+                'related_to': related_to,
+                'supersedes': supersedes
+            }
+
+            # Add superseded info if applicable
+            if is_superseded:
+                memory_result['is_superseded'] = True
+                memory_result['superseded_by'] = metadata.get('superseded_by')
+
+            memories.append(memory_result)
 
             if len(memories) >= n_results:
                 break

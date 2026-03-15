@@ -1,0 +1,158 @@
+{
+  "run_at": "2026-03-15T20:53:37.467979+00:00",
+  "codebase": "/home/rdondeti/Code/Desktop/CodeGrok_mcp",
+  "summary": {
+    "verified": 2,
+    "stale": 3,
+    "unverified": 2
+  },
+  "scenarios": [
+    {
+      "scenario": 1,
+      "title": "File path verification (real file exists)",
+      "memory": "The MCP server entry point is in src/codegrok_mcp/mcp/server.py",
+      "confidence": "verified",
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/mcp/server.py",
+          "symbol_name": null,
+          "line_range": null,
+          "status": "verified",
+          "snippet": null,
+          "verified_at": "2026-03-15T20:53:37.467654+00:00"
+        }
+      ],
+      "stale_reasons": []
+    },
+    {
+      "scenario": 2,
+      "title": "Stale file detection (file not found)",
+      "memory": "Parser config is in src/codegrok_mcp/parsers/old_config.py",
+      "confidence": "stale",
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/parsers/old_config.py",
+          "symbol_name": null,
+          "line_range": null,
+          "status": "missing",
+          "snippet": null,
+          "verified_at": "2026-03-15T20:53:37.467694+00:00"
+        }
+      ],
+      "stale_reasons": [
+        "file or symbol not found: src/codegrok_mcp/parsers/old_config.py"
+      ]
+    },
+    {
+      "scenario": 3,
+      "title": "Symbol lookup \u2014 no index available (degrades gracefully)",
+      "memory": "The `MemoryRetriever` class handles memory storage in the indexing layer",
+      "confidence": "unverified",
+      "references": [
+        {
+          "file_path": "",
+          "symbol_name": "MemoryRetriever",
+          "line_range": null,
+          "status": "unverified",
+          "snippet": null,
+          "verified_at": "2026-03-15T20:53:37.467719+00:00"
+        }
+      ],
+      "stale_reasons": []
+    },
+    {
+      "scenario": 4,
+      "title": "Line-range verification (line exists in real file)",
+      "memory": "The remember() function starts at src/codegrok_mcp/indexing/memory_retriever.py:181",
+      "confidence": "verified",
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/indexing/memory_retriever.py",
+          "symbol_name": null,
+          "line_range": [
+            181,
+            181
+          ],
+          "status": "verified",
+          "snippet": "    def remember(\n",
+          "verified_at": "2026-03-15T20:53:37.467750+00:00"
+        }
+      ],
+      "stale_reasons": []
+    },
+    {
+      "scenario": 5,
+      "title": "Stale line-range (line number past end of file)",
+      "memory": "Old code was at src/codegrok_mcp/indexing/memory_retriever.py:9999-10005",
+      "confidence": "stale",
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/indexing/memory_retriever.py",
+          "symbol_name": null,
+          "line_range": [
+            9999,
+            10005
+          ],
+          "status": "missing",
+          "snippet": null,
+          "verified_at": "2026-03-15T20:53:37.467863+00:00"
+        }
+      ],
+      "stale_reasons": [
+        "file or symbol not found: src/codegrok_mcp/indexing/memory_retriever.py"
+      ]
+    },
+    {
+      "scenario": 6,
+      "title": "Unverified memory (architectural decision, no code references)",
+      "memory": "We chose PostgreSQL because we need ACID transactions for memory durability",
+      "confidence": "unverified",
+      "references": [
+        {
+          "file_path": "",
+          "symbol_name": "PostgreSQL",
+          "line_range": null,
+          "status": "unverified",
+          "snippet": null,
+          "verified_at": "2026-03-15T20:53:37.467929+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "ACID",
+          "line_range": null,
+          "status": "unverified",
+          "snippet": null,
+          "verified_at": "2026-03-15T20:53:37.467930+00:00"
+        }
+      ],
+      "stale_reasons": []
+    },
+    {
+      "scenario": 7,
+      "title": "Mixed references (one verified, one stale)",
+      "memory": "Auth is in src/codegrok_mcp/mcp/server.py and uses src/codegrok_mcp/mcp/old_auth.py",
+      "confidence": "stale",
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/mcp/server.py",
+          "symbol_name": null,
+          "line_range": null,
+          "status": "verified",
+          "snippet": null,
+          "verified_at": "2026-03-15T20:53:37.467959+00:00"
+        },
+        {
+          "file_path": "src/codegrok_mcp/mcp/old_auth.py",
+          "symbol_name": null,
+          "line_range": null,
+          "status": "missing",
+          "snippet": null,
+          "verified_at": "2026-03-15T20:53:37.467964+00:00"
+        }
+      ],
+      "stale_reasons": [
+        "file or symbol not found: src/codegrok_mcp/mcp/old_auth.py"
+      ]
+    }
+  ]
+}

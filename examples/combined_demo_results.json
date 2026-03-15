@@ -1,0 +1,135 @@
+{
+  "run_at": "2026-03-15T20:55:50.908739+00:00",
+  "codebase": "/home/rdondeti/Code/Desktop/CodeGrok_mcp",
+  "part1_code_verification": {
+    "summary": {
+      "verified": 3,
+      "stale": 4,
+      "unverified": 3
+    },
+    "results": [
+      {
+        "memory": "MCP server in src/codegrok_mcp/mcp/server.py handles all tool requests",
+        "confidence": "verified",
+        "stale_reasons": []
+      },
+      {
+        "memory": "Parser config at src/codegrok_mcp/parsers/old_parser.py",
+        "confidence": "stale",
+        "stale_reasons": [
+          "file not found: src/codegrok_mcp/parsers/old_parser.py"
+        ]
+      },
+      {
+        "memory": "The MemoryRetriever class stores and retrieves memories",
+        "confidence": "unverified",
+        "stale_reasons": []
+      },
+      {
+        "memory": "We decided to use ChromaDB for vector storage",
+        "confidence": "unverified",
+        "stale_reasons": []
+      },
+      {
+        "memory": "WriteGuard is implemented in src/codegrok_mcp/memorylens/guard.py",
+        "confidence": "verified",
+        "stale_reasons": []
+      },
+      {
+        "memory": "Old adapter code was at src/codegrok_mcp/indexing/memorylens_adapter.py:99999",
+        "confidence": "stale",
+        "stale_reasons": [
+          "file not found: src/codegrok_mcp/indexing/memorylens_adapter.py"
+        ]
+      },
+      {
+        "memory": "Auth is in src/codegrok_mcp/mcp/server.py and uses src/codegrok_mcp/mcp/old_auth.py",
+        "confidence": "stale",
+        "stale_reasons": [
+          "file not found: src/codegrok_mcp/mcp/old_auth.py"
+        ]
+      },
+      {
+        "memory": "ChromaDBStore lives in src/codegrok_mcp/memorylens/stores/chromadb.py",
+        "confidence": "verified",
+        "stale_reasons": []
+      },
+      {
+        "memory": "Dispatch logic was in src/codegrok_mcp/memorylens/old_actions.py",
+        "confidence": "stale",
+        "stale_reasons": [
+          "file not found: src/codegrok_mcp/memorylens/old_actions.py"
+        ]
+      },
+      {
+        "memory": "Embeddings use cosine distance for better semantic matching",
+        "confidence": "unverified",
+        "stale_reasons": []
+      }
+    ]
+  },
+  "part2_interference_detection": {
+    "action_distribution": {
+      "COMMIT": 5,
+      "SUPERSEDE": 3
+    },
+    "results": [
+      {
+        "label": "A1",
+        "memory": "Project uses Python 3.10",
+        "action": "COMMIT",
+        "interference_score": 0.0,
+        "interference_type": "NO_INTERFERENCE"
+      },
+      {
+        "label": "A2",
+        "memory": "Uses PostgreSQL database",
+        "action": "COMMIT",
+        "interference_score": 0.993,
+        "interference_type": "NO_INTERFERENCE"
+      },
+      {
+        "label": "A3",
+        "memory": "The default embedding model is all-MiniLM-L6-v2",
+        "action": "COMMIT",
+        "interference_score": 1.0,
+        "interference_type": "NO_INTERFERENCE"
+      },
+      {
+        "label": "A4",
+        "memory": "User prefers dark mode in the editor",
+        "action": "COMMIT",
+        "interference_score": 0.999,
+        "interference_type": "NO_INTERFERENCE"
+      },
+      {
+        "label": "B1",
+        "memory": "Project migrated to Python 3.12",
+        "action": "SUPERSEDE",
+        "interference_score": 1.0,
+        "interference_type": "TEMPORAL_SUPERSESSION"
+      },
+      {
+        "label": "C1",
+        "memory": "Uses PostgreSQL database for all persistent data",
+        "action": "SUPERSEDE",
+        "interference_score": 1.0,
+        "interference_type": "TEMPORAL_SUPERSESSION"
+      },
+      {
+        "label": "D1",
+        "memory": "User prefers light mode in the editor",
+        "action": "SUPERSEDE",
+        "interference_score": 1.0,
+        "interference_type": "TEMPORAL_SUPERSESSION"
+      },
+      {
+        "label": "E1",
+        "memory": "MCP transport protocol is STDIO-based JSON-RPC",
+        "action": "COMMIT",
+        "interference_score": 1.0,
+        "interference_type": "NO_INTERFERENCE"
+      }
+    ]
+  }
+}

@@ -192,6 +192,10 @@ class SourceRetriever:
         # Metadata storage for incremental reindexing (file modification times)
         self._metadata: Dict[str, Any] = {}
 
+        # Reverse call index: {callee_name → [caller_info_dicts]}
+        # Built at index time so get_callers is O(1) instead of O(n) full scan.
+        self._reverse_call_index: Dict[str, List[Dict[str, Any]]] = {}
+
     def _log(self, message: str):
         """Print message if verbose mode enabled."""
         if self.verbose:
@@ -282,9 +286,88 @@ class SourceRetriever:
                 'line': symbol.line_start,
                 'signature': symbol.signature,
                 'parent': symbol.parent or "",
-                'language': language  # NEW: enables language filtering in search
+                'language': language,  # enables language filtering in search
+                'calls': ",".join(symbol.calls) if symbol.calls else "",  # Store as CSV for ChromaDB
+                'imports': ",".join(symbol.imports[:20]) if symbol.imports else ""  # Store top 20 imports
             }
         )
+
+    def _build_reverse_call_index(self, chunks: List['CodeChunk']) -> None:
+        """Build reverse call index from a list of chunks.
+
+        Creates a mapping of {callee_name → [caller_info]} so that get_callers
+        is an O(1) dict lookup instead of an O(n) full ChromaDB scan.
+
+        Called at the end of index_codebase() so the index is always fresh
+        after a full reindex.
+
+        Args:
+            chunks: All CodeChunk objects produced during indexing.
+        """
+        index: Dict[str, List[Dict[str, Any]]] = {}
+        for chunk in chunks:
+            calls_str = chunk.metadata.get('calls', '')
+            if not calls_str:
+                continue
+            caller_entry = {
+                'name': chunk.symbol_name,
+                'filepath': chunk.filepath,
+                'line': chunk.line_start,
+                'signature': chunk.metadata.get('signature', ''),
+                'type': chunk.symbol_type,
+                'parent': chunk.metadata.get('parent', ''),
+            }
+            for callee in (c.strip() for c in calls_str.split(',') if c.strip()):
+                index.setdefault(callee, []).append(caller_entry)
+        self._reverse_call_index = index
+
+    def _rebuild_reverse_call_index_from_chroma(self) -> None:
+        """Rebuild reverse call index by scanning ChromaDB.
+
+        Used after incremental_reindex() (where we only have the changed
+        chunks in memory, not the full set) and as a fallback when loading
+        an older index that pre-dates call_index.json.
+
+        This is O(n) in collection size but only runs at reindex/load time,
+        never at query time.
+        """
+        if self.collection is None:
+            self._reverse_call_index = {}
+            return
+
+        index: Dict[str, List[Dict[str, Any]]] = {}
+        offset = 0
+        batch_size = 1000
+
+        while True:
+            results = self.collection.get(
+                limit=batch_size,
+                offset=offset,
+                include=['metadatas']
+            )
+            if not results['ids']:
+                break
+
+            for metadata in results['metadatas']:
+                calls_str = metadata.get('calls', '')
+                if not calls_str:
+                    continue
+                caller_entry = {
+                    'name': metadata.get('name', ''),
+                    'filepath': metadata.get('filepath', ''),
+                    'line': metadata.get('line', 0),
+                    'signature': metadata.get('signature', ''),
+                    'type': metadata.get('type', ''),
+                    'parent': metadata.get('parent', ''),
+                }
+                for callee in (c.strip() for c in calls_str.split(',') if c.strip()):
+                    index.setdefault(callee, []).append(caller_entry)
+
+            offset += len(results['ids'])
+            if offset >= 500000:  # Safety limit for pathological codebases
+                break
+
+        self._reverse_call_index = index
 
     def index_codebase(
         self,
@@ -416,6 +499,9 @@ class SourceRetriever:
         chunks = [self._create_chunk(symbol) for symbol in all_symbols]
         self.stats['total_chunks'] = len(chunks)
 
+        # Build reverse call index now while all chunks are in memory (O(n) once).
+        self._build_reverse_call_index(chunks)
+
         emit("chunks_created", {"total": len(chunks)})
 
         if not progress_callback:
@@ -521,26 +607,41 @@ class SourceRetriever:
         question: str,
         n_results: int = 10,
         language: Optional[str] = None,
-        symbol_type: Optional[str] = None
+        symbol_type: Optional[str] = None,
+        use_reranker: bool = True,
+        reranker_model: str = "ms-marco-minilm"
     ) -> tuple[List[Dict[str, Any]], List[str]]:
         """
         Get source references and documents for a question.
 
-        This performs semantic search to find relevant code chunks.
+        This performs semantic search to find relevant code chunks, with optional
+        cross-encoder reranking for improved precision.
 
         Args:
             question: The question to search for
-            n_results: Number of results to retrieve
+            n_results: Number of final results to retrieve
             language: Optional language filter (e.g., 'python', 'javascript')
             symbol_type: Optional symbol type filter (e.g., 'function', 'class')
+            use_reranker: If True, use cross-encoder reranking for better precision
+            reranker_model: Reranker model name (default: 'ms-marco-minilm')
 
         Returns:
             Tuple of (documents, sources) where:
-                - documents: List of document texts with metadata
+                - documents: List of document texts with metadata (includes 'rerank_score' if reranker used)
                 - sources: List of formatted source strings for display
         """
         if self.collection is None:
             return [], []
+
+        # Determine how many candidates to fetch for reranking
+        # Strategy: fetch 3x more candidates (minimum 25) for reranking
+        if use_reranker and n_results > 0:
+            fetch_count = max(n_results * 3, 25)
+            # Don't fetch more than collection size
+            collection_count = self.collection.count()
+            fetch_count = min(fetch_count, collection_count)
+        else:
+            fetch_count = n_results
 
         # Embed the question
         query_embedding = self.embedding_service.embed(question, is_query=True)
@@ -554,25 +655,15 @@ class SourceRetriever:
             if symbol_type:
                 where_filter["type"] = symbol_type
 
-        # Search ChromaDB
+        # Search ChromaDB for candidates
         results = self.collection.query(
             query_embeddings=[query_embedding],
-            n_results=n_results,
+            n_results=fetch_count,
             where=where_filter
         )
 
         documents = results['documents'][0]
         metadatas = results['metadatas'][0]
-
-        # Format sources for display
-        sources = []
-        for metadata in metadatas:
-            filepath = metadata['filepath']
-            try:
-                filepath = str(Path(filepath).relative_to(self.codebase_path))
-            except ValueError:
-                pass
-            sources.append(f"{filepath}:{metadata['line']} - {metadata['name']}()")
 
         # Build document list with metadata
         doc_results = []
@@ -582,11 +673,163 @@ class SourceRetriever:
                 'metadata': metadata
             })
 
+        # Apply reranking if enabled
+        if use_reranker and len(doc_results) > 1:
+            from codegrok_mcp.indexing.reranker import get_reranker
+
+            reranker = get_reranker(model_name=reranker_model, verbose=self.verbose)
+
+            # Rerank and take top n_results
+            doc_results = reranker.rerank(
+                query=question,
+                results=doc_results,
+                top_k=n_results
+            )
+        else:
+            # No reranking, just take top n_results
+            doc_results = doc_results[:n_results]
+
+        # Format sources for display
+        sources = []
+        for doc_result in doc_results:
+            metadata = doc_result['metadata']
+            filepath = metadata['filepath']
+            try:
+                filepath = str(Path(filepath).relative_to(self.codebase_path))
+            except ValueError:
+                pass
+            sources.append(f"{filepath}:{metadata['line']} - {metadata['name']}()")
+
         return doc_results, sources
 
     def get_stats(self) -> Dict[str, Any]:
         """Get indexing statistics."""
         return self.stats.copy()
+
+    def find_callees(self, symbol_name: str) -> Dict[str, Any]:
+        """
+        Find all functions/methods called by the given symbol.
+
+        Args:
+            symbol_name: Name of the symbol to find callees for
+
+        Returns:
+            Dict with:
+                - symbol_name: The queried symbol name
+                - callees: List of function names called by this symbol
+                - count: Number of callees found
+                - source: Source location of the symbol (if found)
+        """
+        if self.collection is None:
+            return {
+                "symbol_name": symbol_name,
+                "callees": [],
+                "count": 0,
+                "error": "No index loaded"
+            }
+
+        try:
+            # Search for the symbol by exact name match
+            results = self.collection.get(
+                where={"name": symbol_name},
+                limit=1
+            )
+
+            if not results['ids'] or len(results['ids']) == 0:
+                return {
+                    "symbol_name": symbol_name,
+                    "callees": [],
+                    "count": 0,
+                    "error": f"Symbol '{symbol_name}' not found in index"
+                }
+
+            # Extract calls from metadata
+            metadata = results['metadatas'][0]
+            calls_str = metadata.get('calls', '')
+            callees = [c.strip() for c in calls_str.split(',') if c.strip()]
+
+            # Get source location
+            filepath = metadata.get('filepath', '')
+            try:
+                filepath = str(Path(filepath).relative_to(self.codebase_path))
+            except ValueError:
+                pass
+
+            source_location = f"{filepath}:{metadata.get('line', 0)} - {metadata.get('name', '')}()"
+
+            return {
+                "symbol_name": symbol_name,
+                "callees": callees,
+                "count": len(callees),
+                "source": source_location,
+                "signature": metadata.get('signature', ''),
+                "type": metadata.get('type', '')
+            }
+
+        except Exception as e:
+            return {
+                "symbol_name": symbol_name,
+                "callees": [],
+                "count": 0,
+                "error": f"Failed to query callees: {str(e)}"
+            }
+
+    def find_callers(self, symbol_name: str, max_results: int = 50) -> Dict[str, Any]:
+        """
+        Find all functions/methods that call the given symbol.
+
+        Uses the pre-built reverse call index for O(1) lookup. The index is
+        constructed during index_codebase() and persisted to call_index.json
+        so it survives restarts without any ChromaDB scan.
+
+        Args:
+            symbol_name: Name of the symbol to find callers for
+            max_results: Maximum number of callers to return (default: 50)
+
+        Returns:
+            Dict with:
+                - symbol_name: The queried symbol name
+                - callers: List of dicts with caller information (name, filepath, line, signature)
+                - count: Number of callers in the returned slice
+                - total_found: Total callers before max_results truncation
+        """
+        if self.collection is None:
+            return {
+                "symbol_name": symbol_name,
+                "callers": [],
+                "count": 0,
+                "error": "No index loaded"
+            }
+
+        try:
+            all_callers = self._reverse_call_index.get(symbol_name, [])
+            total_found = len(all_callers)
+            sliced = all_callers[:max_results]
+
+            # Make file paths relative to codebase root (same as find_callees)
+            result_callers = []
+            for caller in sliced:
+                filepath = caller.get('filepath', '')
+                try:
+                    filepath = str(Path(filepath).relative_to(self.codebase_path))
+                except ValueError:
+                    pass
+                result_callers.append({**caller, 'filepath': filepath})
+
+            return {
+                "symbol_name": symbol_name,
+                "callers": result_callers,
+                "count": len(result_callers),
+                "total_found": total_found
+            }
+
+        except Exception as e:
+            return {
+                "symbol_name": symbol_name,
+                "callers": [],
+                "count": 0,
+                "error": f"Failed to query callers: {str(e)}"
+            }
 
     def load_existing_index(self) -> bool:
         """
@@ -627,6 +870,12 @@ class SourceRetriever:
         }
         with open(metadata_path, 'w') as f:
             json.dump(metadata, f, indent=2)
+
+        # Save reverse call index alongside metadata for O(1) get_callers.
+        call_index_path = Path(metadata_path).parent / 'call_index.json'
+        with open(call_index_path, 'w') as f:
+            json.dump(self._reverse_call_index, f)
+
         self._log(f"Metadata saved to {metadata_path}")
 
     def load_metadata(self, metadata_path: str) -> Optional[Dict[str, Any]]:
@@ -648,6 +897,21 @@ class SourceRetriever:
             # Restore file modification times for incremental reindexing
             if 'file_mtimes' in metadata:
                 self._metadata['file_mtimes'] = metadata['file_mtimes']
+
+            # Load reverse call index for O(1) get_callers.
+            # Falls back to rebuilding from ChromaDB for older indexes that
+            # pre-date call_index.json (backward compatibility).
+            call_index_path = Path(metadata_path).parent / 'call_index.json'
+            try:
+                with open(call_index_path, 'r') as f:
+                    self._reverse_call_index = json.load(f)
+            except FileNotFoundError:
+                # Old index — rebuild once and save so next load is instant.
+                self._rebuild_reverse_call_index_from_chroma()
+                if self.persist_path:
+                    with open(call_index_path, 'w') as f:
+                        json.dump(self._reverse_call_index, f)
+
             return metadata
         except FileNotFoundError:
             return None
@@ -780,7 +1044,10 @@ class SourceRetriever:
                 )
                 chunks_added = len(chunks)
 
-        # 6. Update metadata with new file modification times
+        # 6. Rebuild reverse call index to reflect added/removed chunks.
+        self._rebuild_reverse_call_index_from_chroma()
+
+        # 7. Update metadata with new file modification times
         self._metadata['file_mtimes'] = current_files
 
         # Persist metadata if we have a persist path

@@ -409,6 +409,7 @@ class MemoryType(Enum):
     PREFERENCE = "preference"
     DOC = "doc"
     NOTE = "note"
+    CODE = "code"           # code-grounded memory (verified against AST index)
 
     def __str__(self) -> str:
         return self.value
@@ -439,6 +440,8 @@ class Memory:
         accessed_at: ISO 8601 timestamp when memory was last accessed
         ttl: Time-to-live policy ("session", "day", "week", "permanent")
         source: Origin of memory ("user", "agent", "auto", "import")
+        related_to: List of memory IDs or symbol names this memory relates to
+        supersedes: Memory ID that this memory supersedes (replaces/updates)
         metadata: Extensible dictionary for additional data
     """
     id: str
@@ -450,6 +453,8 @@ class Memory:
     accessed_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     ttl: str = "permanent"
     source: str = "user"
+    related_to: List[str] = field(default_factory=list)
+    supersedes: Optional[str] = None
     metadata: Dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self):
@@ -478,6 +483,8 @@ class Memory:
             'accessed_at': self.accessed_at,
             'ttl': self.ttl,
             'source': self.source,
+            'related_to': self.related_to,
+            'supersedes': self.supersedes,
             'metadata': self.metadata
         }
 

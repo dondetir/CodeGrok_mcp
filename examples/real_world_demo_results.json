@@ -1,0 +1,518 @@
+{
+  "run_at": "2026-03-15T19:30:47.053926+00:00",
+  "codebase": "/home/rdondeti/Code/Desktop/CodeGrok_mcp",
+  "session2_changes": [
+    {
+      "kind": "ADDED",
+      "path": "src/codegrok_mcp/indexing/code_verifier.py",
+      "exists": true,
+      "lines": 486
+    },
+    {
+      "kind": "ADDED",
+      "path": "src/codegrok_mcp/indexing/memorylens_adapter.py",
+      "exists": true,
+      "lines": 470
+    },
+    {
+      "kind": "ADDED",
+      "path": "src/codegrok_mcp/indexing/memory_metrics.py",
+      "exists": true,
+      "lines": 303
+    },
+    {
+      "kind": "ADDED",
+      "path": "src/codegrok_mcp/indexing/memory_router.py",
+      "exists": true,
+      "lines": 293
+    },
+    {
+      "kind": "MODIFIED",
+      "path": "src/codegrok_mcp/mcp/server.py",
+      "exists": true,
+      "lines": 1568
+    },
+    {
+      "kind": "MODIFIED",
+      "path": "src/codegrok_mcp/indexing/memory_retriever.py",
+      "exists": true,
+      "lines": 610
+    },
+    {
+      "kind": "MODIFIED",
+      "path": "src/codegrok_mcp/mcp/state.py",
+      "exists": true,
+      "lines": 52
+    }
+  ],
+  "actual_tool_count": 16,
+  "code_verifier_lines": 486,
+  "memorylens_adapter_lines": 470,
+  "totals": {
+    "memories": 15,
+    "verified": 6,
+    "stale": 4,
+    "unverified": 5,
+    "stale_pct": 26.7
+  },
+  "memories": [
+    {
+      "id": "mem_01",
+      "content": "MemoryRetriever class in src/codegrok_mcp/indexing/memory_retriever.py handles remember/recall/forget",
+      "type": "note",
+      "session": 1,
+      "confidence": "verified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/indexing/memory_retriever.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.051665+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "MemoryRetriever",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.051674+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.051676+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "memory_retriever",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.051678+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_02",
+      "content": "Embeddings use nomic-ai/CodeRankEmbed model via src/codegrok_mcp/indexing/embedding_service.py",
+      "type": "note",
+      "session": 1,
+      "confidence": "verified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/indexing/embedding_service.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.051883+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "Embeddings",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.051889+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "CodeRankEmbed",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.051891+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.051892+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "embedding_service",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.051893+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_03",
+      "content": "The project uses chromadb for vector storage \u2014 imported in src/codegrok_mcp/indexing/memory_retriever.py",
+      "type": "decision",
+      "session": 1,
+      "confidence": "verified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/indexing/memory_retriever.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.052068+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052072+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "memory_retriever",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052074+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_04",
+      "content": "Tree-sitter parser supports 9 languages defined in src/codegrok_mcp/parsers/language_configs.py",
+      "type": "note",
+      "session": 1,
+      "confidence": "verified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/parsers/language_configs.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.052250+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "Tree",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052255+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052256+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "language_configs",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052257+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_05",
+      "content": "Source retriever performs semantic code search \u2014 src/codegrok_mcp/indexing/source_retriever.py",
+      "type": "note",
+      "session": 1,
+      "confidence": "verified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/indexing/source_retriever.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.052419+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "Source",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052424+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052425+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "source_retriever",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052426+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_06",
+      "content": "Memory types defined in src/codegrok_mcp/core/models.py: conversation, status, decision, preference, doc, note",
+      "type": "note",
+      "session": 1,
+      "confidence": "verified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/core/models.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.052583+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "Memory",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052588+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052589+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_07",
+      "content": "Entry point codegrok-mcp declared in pyproject.toml maps to codegrok_mcp.mcp.server:main",
+      "type": "note",
+      "session": 1,
+      "confidence": "unverified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "",
+          "symbol_name": "Entry",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052736+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052737+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_08",
+      "content": "Tests are in tests/unit/ and tests/integration/ directories",
+      "type": "note",
+      "session": 1,
+      "confidence": "unverified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "",
+          "symbol_name": "Tests",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052866+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_09",
+      "content": "We chose ChromaDB over Pinecone for local-first privacy \u2014 no data leaves the machine",
+      "type": "decision",
+      "session": 1,
+      "confidence": "unverified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "",
+          "symbol_name": "ChromaDB",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052994+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "Pinecone",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.052996+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_10",
+      "content": "The project uses FastMCP framework for the MCP server layer",
+      "type": "decision",
+      "session": 1,
+      "confidence": "unverified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "",
+          "symbol_name": "FastMCP",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053145+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "MCP",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053147+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_11",
+      "content": "Prefer semantic search over keyword search \u2014 all retrieval goes through embeddings",
+      "type": "preference",
+      "session": 1,
+      "confidence": "unverified",
+      "stale_reasons": [],
+      "references": [
+        {
+          "file_path": "",
+          "symbol_name": "Prefer",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053281+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_12",
+      "content": "The MCP server src/codegrok_mcp/mcp/server.py has 8 tools: learn, get_sources, get_stats, list_supported_languages, remember, recall, forget, memory_stats",
+      "type": "note",
+      "session": 1,
+      "confidence": "stale",
+      "stale_reasons": [
+        "server.py now has 16 @mcp.tool registrations, not 8 \u2014 6 new memory quality tools added (memory_lens_toggle, memory_lens_stats, memory_lens_report, verified_remember, verified_recall, memory_health)"
+      ],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/mcp/server.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.053427+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "MCP",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053432+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053433+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "get_sources",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053434+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "get_stats",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053435+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "list_supported_languages",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053436+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "memory_stats",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053437+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_13",
+      "content": "No code verification feature exists \u2014 src/codegrok_mcp/indexing/code_verifier.py is not present in the codebase",
+      "type": "note",
+      "session": 1,
+      "confidence": "stale",
+      "stale_reasons": [
+        "src/codegrok_mcp/indexing/code_verifier.py NOW EXISTS (486 lines) \u2014 memory claiming its absence is FALSE"
+      ],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/indexing/code_verifier.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.053578+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053582+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "code_verifier",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053583+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_14",
+      "content": "MemoryRetriever has no cross-index bridge \u2014 src/codegrok_mcp/indexing/memorylens_adapter.py does not exist yet",
+      "type": "note",
+      "session": 1,
+      "confidence": "stale",
+      "stale_reasons": [
+        "src/codegrok_mcp/indexing/memorylens_adapter.py NOW EXISTS (470 lines) \u2014 memory claiming its absence is FALSE"
+      ],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/indexing/memorylens_adapter.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.053663+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "MemoryRetriever",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053667+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053668+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "memorylens_adapter",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053669+00:00"
+        }
+      ]
+    },
+    {
+      "id": "mem_15",
+      "content": "The MCP server has no memory quality tools \u2014 memory_lens_toggle and verified_remember are not in src/codegrok_mcp/mcp/server.py",
+      "type": "note",
+      "session": 1,
+      "confidence": "stale",
+      "stale_reasons": [
+        "server.py now contains: memory_lens_toggle, verified_remember, memory_health (and more) \u2014 memory claiming these tools are absent is FALSE"
+      ],
+      "references": [
+        {
+          "file_path": "src/codegrok_mcp/mcp/server.py",
+          "symbol_name": null,
+          "status": "verified",
+          "verified_at": "2026-03-15T19:30:47.053752+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "MCP",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053756+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "memory_lens_toggle",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053757+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "verified_remember",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053758+00:00"
+        },
+        {
+          "file_path": "",
+          "symbol_name": "codegrok_mcp",
+          "status": "unverified",
+          "verified_at": "2026-03-15T19:30:47.053759+00:00"
+        }
+      ]
+    }
+  ]
+}

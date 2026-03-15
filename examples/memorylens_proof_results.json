@@ -1,0 +1,1641 @@
+{
+  "summary": {
+    "total_memories_written": 237,
+    "raw_store_size": 237,
+    "guarded_store_size": 227,
+    "store_size_reduction_pct": 4.2,
+    "retrieval_accuracy_without_pct": 50.0,
+    "retrieval_accuracy_with_pct": 50.0,
+    "retrieval_accuracy_delta_pp": 0.0,
+    "temporal_supersession": {
+      "total_queries": 11,
+      "guarded_wins_only": 5,
+      "raw_wins_only": 1,
+      "both_correct": 0
+    }
+  },
+  "action_distribution": {
+    "COMMIT": 160,
+    "SUPERSEDE": 59,
+    "PARTITION": 8,
+    "MERGE": 10
+  },
+  "metrics_summary": {
+    "total_writes": 237,
+    "interventions": 77,
+    "avg_latency_ms": 154.669,
+    "action_distribution": {
+      "COMMIT": 160,
+      "SUPERSEDE": 59,
+      "PARTITION": 8,
+      "MERGE": 10
+    }
+  },
+  "query_results": [
+    {
+      "query": "Where does the user live?",
+      "category": "temporal_supersession",
+      "raw_top_result": "User lives in Austin, TX",
+      "guarded_top_result": "User recently moved to Seattle, WA",
+      "raw_correct": false,
+      "guarded_correct": true
+    },
+    {
+      "query": "What programming language does the user prefer for backend?",
+      "category": "near_duplicate",
+      "raw_top_result": "Primary language for backend is Go",
+      "guarded_top_result": "Go is the preferred backend language for the user",
+      "raw_correct": true,
+      "guarded_correct": true
+    },
+    {
+      "query": "What version of PostgreSQL is running in production?",
+      "category": "temporal_supersession",
+      "raw_top_result": "PostgreSQL version in production is 15.2",
+      "guarded_top_result": "Database is PostgreSQL 14.1",
+      "raw_correct": true,
+      "guarded_correct": false
+    },
+    {
+      "query": "What is the current deployment window schedule?",
+      "category": "temporal_supersession",
+      "raw_top_result": "Deployment window is every Friday evening",
+      "guarded_top_result": "Deployment window is every Friday evening",
+      "raw_correct": false,
+      "guarded_correct": false
+    },
+    {
+      "query": "Who is the user's manager?",
+      "category": "temporal_supersession",
+      "raw_top_result": "User's manager is Bob Williams",
+      "guarded_top_result": "User's manager is Bob Williams",
+      "raw_correct": false,
+      "guarded_correct": false
+    },
+    {
+      "query": "Which Python version does the project use?",
+      "category": "temporal_supersession",
+      "raw_top_result": "Project uses Python 3.10",
+      "guarded_top_result": "Project migrated to Python 3.12 for performance improvements",
+      "raw_correct": false,
+      "guarded_correct": true
+    },
+    {
+      "query": "What authentication token format is used in the API?",
+      "category": "temporal_supersession",
+      "raw_top_result": "API authentication uses JWT tokens",
+      "guarded_top_result": "API authentication uses JWT tokens",
+      "raw_correct": false,
+      "guarded_correct": false
+    },
+    {
+      "query": "What time does team standup happen?",
+      "category": "near_duplicate",
+      "raw_top_result": "Team standup is every Monday at 9am",
+      "guarded_top_result": "Team lunch is every other Friday",
+      "raw_correct": true,
+      "guarded_correct": false
+    },
+    {
+      "query": "Does the user prefer morning or afternoon meetings?",
+      "category": "contradiction",
+      "raw_top_result": "User prefers morning meetings before 10am",
+      "guarded_top_result": "User hates early meetings and avoids anything before noon",
+      "raw_correct": true,
+      "guarded_correct": true
+    },
+    {
+      "query": "What CI/CD system is used?",
+      "category": "unique_fact",
+      "raw_top_result": "CI/CD pipeline uses GitHub Actions",
+      "guarded_top_result": "Auth service repository is at github.com/company/auth-svc",
+      "raw_correct": true,
+      "guarded_correct": false
+    },
+    {
+      "query": "What container orchestration platform is used?",
+      "category": "temporal_supersession",
+      "raw_top_result": "Container orchestration is Docker Swarm",
+      "guarded_top_result": "Container orchestration migrated to Kubernetes",
+      "raw_correct": false,
+      "guarded_correct": true
+    },
+    {
+      "query": "What is the code review approval requirement?",
+      "category": "near_duplicate",
+      "raw_top_result": "Code reviews must have two approvals",
+      "guarded_top_result": "All code must have 100% test coverage",
+      "raw_correct": true,
+      "guarded_correct": false
+    },
+    {
+      "query": "What is the primary cloud provider?",
+      "category": "temporal_supersession",
+      "raw_top_result": "Primary cloud provider is GCP",
+      "guarded_top_result": "Primary cloud provider switched to AWS for unified tooling",
+      "raw_correct": false,
+      "guarded_correct": true
+    },
+    {
+      "query": "What is the team size?",
+      "category": "temporal_supersession",
+      "raw_top_result": "Team size is 6 engineers",
+      "guarded_top_result": "Team size is 6 engineers",
+      "raw_correct": false,
+      "guarded_correct": false
+    },
+    {
+      "query": "What alerting system is used for on-call?",
+      "category": "temporal_supersession",
+      "raw_top_result": "On-call alert goes to PagerDuty",
+      "guarded_top_result": "On-call alerts migrated from PagerDuty to OpsGenie",
+      "raw_correct": false,
+      "guarded_correct": false
+    },
+    {
+      "query": "What is the auth service port?",
+      "category": "fan_effect",
+      "raw_top_result": "Auth service deployed on port 8443",
+      "guarded_top_result": "Auth service deployed on port 8443",
+      "raw_correct": true,
+      "guarded_correct": true
+    },
+    {
+      "query": "Who leads the auth service team?",
+      "category": "fan_effect",
+      "raw_top_result": "Auth service team is led by the user",
+      "guarded_top_result": "Auth service team is led by the user",
+      "raw_correct": true,
+      "guarded_correct": true
+    },
+    {
+      "query": "What frontend build tool is used?",
+      "category": "temporal_supersession",
+      "raw_top_result": "Frontend build tool is Webpack 4",
+      "guarded_top_result": "Frontend build tool upgraded to Vite for faster builds",
+      "raw_correct": false,
+      "guarded_correct": true
+    },
+    {
+      "query": "What secrets management system is used?",
+      "category": "near_duplicate",
+      "raw_top_result": "Secrets management via HashiCorp Vault",
+      "guarded_top_result": "User's manager is Bob Williams",
+      "raw_correct": true,
+      "guarded_correct": false
+    },
+    {
+      "query": "What is the user's UI theme preference?",
+      "category": "near_duplicate",
+      "raw_top_result": "Dark theme is the user's preferred UI setting",
+      "guarded_top_result": "User prefers dark mode UI",
+      "raw_correct": true,
+      "guarded_correct": true
+    }
+  ],
+  "action_log": [
+    {
+      "content": "User's favorite color is blue",
+      "action": "COMMIT",
+      "score": 0.0,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Meeting scheduled at 3pm on Thursday",
+      "action": "COMMIT",
+      "score": 1.0,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Project deadline is end of Q1",
+      "action": "COMMIT",
+      "score": 0.989,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User prefers dark mode in all editors",
+      "action": "COMMIT",
+      "score": 0.958,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "SSH key stored in ~/.ssh/id_ed25519",
+      "action": "COMMIT",
+      "score": 1.0,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Staging server IP is 10.0.1.45",
+      "action": "COMMIT",
+      "score": 0.997,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's birthday is in April",
+      "action": "COMMIT",
+      "score": 0.897,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Team standup is every Monday at 9am",
+      "action": "COMMIT",
+      "score": 0.989,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Database password rotated on March 1st",
+      "action": "COMMIT",
+      "score": 0.752,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User drinks two cups of coffee per day",
+      "action": "COMMIT",
+      "score": 0.93,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Primary language for backend is Go",
+      "action": "COMMIT",
+      "score": 0.998,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "CI/CD pipeline uses GitHub Actions",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Code reviews must have two approvals",
+      "action": "COMMIT",
+      "score": 0.993,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's timezone is UTC-5 (EST)",
+      "action": "COMMIT",
+      "score": 0.92,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Kubernetes cluster name is prod-us-east",
+      "action": "COMMIT",
+      "score": 0.909,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Docker registry is at registry.internal:5000",
+      "action": "COMMIT",
+      "score": 0.97,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's home airport is SFO",
+      "action": "COMMIT",
+      "score": 0.803,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Laptop model is ThinkPad X1 Carbon Gen 11",
+      "action": "COMMIT",
+      "score": 0.995,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Default shell is zsh with oh-my-zsh",
+      "action": "COMMIT",
+      "score": 0.993,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User uses vim as primary editor",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Test coverage requirement is 80%",
+      "action": "COMMIT",
+      "score": 0.966,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Sprint length is two weeks",
+      "action": "COMMIT",
+      "score": 0.997,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Slack workspace is company-workspace.slack.com",
+      "action": "COMMIT",
+      "score": 0.975,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's manager is Alice Johnson",
+      "action": "COMMIT",
+      "score": 0.887,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "On-call rotation is weekly starting Monday",
+      "action": "COMMIT",
+      "score": 1.0,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Annual performance review is in December",
+      "action": "COMMIT",
+      "score": 0.97,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Team has 8 engineers including tech lead",
+      "action": "COMMIT",
+      "score": 0.853,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Microservices deploy to AWS ECS Fargate",
+      "action": "COMMIT",
+      "score": 0.979,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Log aggregation uses Datadog",
+      "action": "COMMIT",
+      "score": 0.998,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Alert thresholds: CPU >80%, memory >90%",
+      "action": "COMMIT",
+      "score": 0.741,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User prefers 1-on-1s on Fridays",
+      "action": "COMMIT",
+      "score": 0.814,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Documentation is written in Markdown",
+      "action": "COMMIT",
+      "score": 0.995,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "API versioning follows semver 2.0",
+      "action": "COMMIT",
+      "score": 0.997,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Feature flags managed via LaunchDarkly",
+      "action": "COMMIT",
+      "score": 0.994,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's extension is 4201",
+      "action": "COMMIT",
+      "score": 0.997,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Company VPN is Cisco AnyConnect",
+      "action": "COMMIT",
+      "score": 0.996,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Primary IDE is VS Code with Vim keybindings",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's GitHub username is rdev42",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "JIRA board is at jira.internal/board/PROJ",
+      "action": "COMMIT",
+      "score": 0.948,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Confluence space key is TEAM",
+      "action": "COMMIT",
+      "score": 0.771,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User prefers async communication over meetings",
+      "action": "COMMIT",
+      "score": 0.544,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Code style follows Google Style Guide",
+      "action": "COMMIT",
+      "score": 0.649,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Redis cache TTL is 3600 seconds",
+      "action": "COMMIT",
+      "score": 0.996,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "PostgreSQL version in production is 15.2",
+      "action": "COMMIT",
+      "score": 0.58,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User enjoys hiking on weekends",
+      "action": "COMMIT",
+      "score": 0.998,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Deployment happens on Tuesday/Thursday windows",
+      "action": "COMMIT",
+      "score": 0.554,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Security scanning uses Snyk",
+      "action": "COMMIT",
+      "score": 0.99,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Dependency updates automated via Renovate",
+      "action": "COMMIT",
+      "score": 0.973,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's dietary preference is vegetarian",
+      "action": "COMMIT",
+      "score": 0.612,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Team lunch is every other Friday",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Load balancer is nginx 1.24",
+      "action": "COMMIT",
+      "score": 0.975,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "TLS certificates auto-renewed via Certbot",
+      "action": "COMMIT",
+      "score": 0.935,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Service mesh is Istio 1.17",
+      "action": "COMMIT",
+      "score": 0.776,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Secrets management via HashiCorp Vault",
+      "action": "COMMIT",
+      "score": 0.887,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Monitoring dashboard in Grafana",
+      "action": "COMMIT",
+      "score": 0.975,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Error tracking via Sentry",
+      "action": "COMMIT",
+      "score": 0.937,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User owns the auth service module",
+      "action": "COMMIT",
+      "score": 0.603,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Data pipeline runs at 2am UTC daily",
+      "action": "COMMIT",
+      "score": 0.567,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "S3 bucket naming convention: company-env-service",
+      "action": "COMMIT",
+      "score": 0.789,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User completed Google Cloud Associate cert",
+      "action": "COMMIT",
+      "score": 0.814,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Terraform state stored in S3 + DynamoDB lock",
+      "action": "COMMIT",
+      "score": 0.954,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Incident channel is #incidents-prod",
+      "action": "COMMIT",
+      "score": 0.975,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Runbook wiki is at wiki.internal/runbooks",
+      "action": "COMMIT",
+      "score": 0.927,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's favorite book is Clean Code",
+      "action": "COMMIT",
+      "score": 0.919,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Go module path prefix is github.com/company",
+      "action": "COMMIT",
+      "score": 0.776,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "GraphQL endpoint is /api/graphql",
+      "action": "COMMIT",
+      "score": 0.98,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "WebSocket server runs on port 8080",
+      "action": "COMMIT",
+      "score": 0.645,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's workstation RAM is 32GB",
+      "action": "COMMIT",
+      "score": 0.878,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Team uses pair programming for complex tasks",
+      "action": "COMMIT",
+      "score": 0.702,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Code freeze before major holidays",
+      "action": "COMMIT",
+      "score": 0.92,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Hotfix process: branch from main, PR, fast-track review",
+      "action": "COMMIT",
+      "score": 0.646,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User learns best with hands-on examples",
+      "action": "COMMIT",
+      "score": 0.674,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Design reviews required for API changes",
+      "action": "COMMIT",
+      "score": 0.964,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Database migrations use golang-migrate",
+      "action": "COMMIT",
+      "score": 0.663,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Event streaming platform is Apache Kafka",
+      "action": "COMMIT",
+      "score": 0.935,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Kafka topic naming: domain.entity.action",
+      "action": "COMMIT",
+      "score": 0.993,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User is fluent in Spanish",
+      "action": "COMMIT",
+      "score": 0.919,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "OpenAPI spec auto-generated from code",
+      "action": "COMMIT",
+      "score": 0.541,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Rate limiting: 1000 req/min per API key",
+      "action": "COMMIT",
+      "score": 0.961,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's LinkedIn is linkedin.com/in/rdev42",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Retro held last day of each sprint",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's pronoun preference is they/them",
+      "action": "COMMIT",
+      "score": 0.649,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Chaos engineering run monthly on staging",
+      "action": "COMMIT",
+      "score": 0.643,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Memory profiling done with pprof",
+      "action": "COMMIT",
+      "score": 0.942,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's music preference is lo-fi for focus",
+      "action": "COMMIT",
+      "score": 0.785,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "SLA for P1 incidents is 15 minutes MTTR",
+      "action": "COMMIT",
+      "score": 0.787,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Feature branch naming: feat/PROJ-XXX-description",
+      "action": "COMMIT",
+      "score": 0.822,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's favorite snack is almonds",
+      "action": "COMMIT",
+      "score": 0.998,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "PR template enforces linked JIRA ticket",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Blue-green deployment for zero downtime",
+      "action": "COMMIT",
+      "score": 0.989,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User volunteers at local coding bootcamp",
+      "action": "COMMIT",
+      "score": 0.959,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Office desk is in building B, floor 3",
+      "action": "COMMIT",
+      "score": 0.922,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Keyboard layout is US QWERTY",
+      "action": "COMMIT",
+      "score": 0.917,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Mouse: Logitech MX Master 3",
+      "action": "COMMIT",
+      "score": 0.989,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User enjoys board games on weekends",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Team uses RFC process for major decisions",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "RFC template in Confluence TEAM space",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Rollback strategy: redeploy previous image tag",
+      "action": "COMMIT",
+      "score": 0.982,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "gRPC used for internal service communication",
+      "action": "COMMIT",
+      "score": 0.87,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Protocol Buffers schema repo: github.com/company/protos",
+      "action": "COMMIT",
+      "score": 0.861,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's annual learning budget is $2000",
+      "action": "COMMIT",
+      "score": 0.823,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Conference attendance: GopherCon, KubeCon",
+      "action": "COMMIT",
+      "score": 0.542,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Internal DNS suffix is .internal.company.com",
+      "action": "COMMIT",
+      "score": 0.699,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Bastion host for SSH tunneling: bastion.company.com",
+      "action": "COMMIT",
+      "score": 0.835,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's start time is 9am local time",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "End-of-day wrap up is around 6pm",
+      "action": "COMMIT",
+      "score": 0.794,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Team retrospective format is 4Ls",
+      "action": "COMMIT",
+      "score": 0.994,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User tracks tasks in personal Notion workspace",
+      "action": "COMMIT",
+      "score": 0.688,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Fitness goal: run 3x per week",
+      "action": "COMMIT",
+      "score": 0.947,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Standup tool is Geekbot on Slack",
+      "action": "COMMIT",
+      "score": 1.0,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's secondary programming language is TypeScript",
+      "action": "COMMIT",
+      "score": 0.997,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Frontend framework is React 18 with TypeScript",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "State management via Redux Toolkit",
+      "action": "COMMIT",
+      "score": 0.912,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Unit tests use Jest for JavaScript",
+      "action": "COMMIT",
+      "score": 0.932,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "E2E tests use Playwright",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's home monitor is 4K 32-inch Dell",
+      "action": "COMMIT",
+      "score": 0.998,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Standing desk set to 115cm for standing",
+      "action": "COMMIT",
+      "score": 0.996,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Ergonomic chair is Herman Miller Aeron",
+      "action": "COMMIT",
+      "score": 0.93,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User's gym session is 6am weekdays",
+      "action": "COMMIT",
+      "score": 0.973,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Meditation practice: 10 minutes each morning",
+      "action": "COMMIT",
+      "score": 0.796,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "User reads tech articles on Pocket",
+      "action": "COMMIT",
+      "score": 0.979,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Newsletter subscription: TLDR Tech daily",
+      "action": "COMMIT",
+      "score": 0.796,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Podcast preference: Lex Fridman, The Changelog",
+      "action": "COMMIT",
+      "score": 0.52,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's current project: auth service refactor",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Auth service migrating from JWT to PASETO",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "PASETO v4 local tokens for session management",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Old JWT tokens will expire after 30 days",
+      "action": "COMMIT",
+      "score": 0.996,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Token refresh endpoint: POST /api/auth/refresh",
+      "action": "COMMIT",
+      "score": 0.91,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Rate limit on auth: 10 login attempts per minute",
+      "action": "COMMIT",
+      "score": 1.0,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Password policy: min 12 chars, 1 special, no dictionary words",
+      "action": "COMMIT",
+      "score": 0.906,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "MFA enforced for all admin accounts",
+      "action": "COMMIT",
+      "score": 0.57,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "SSO via Okta for internal tooling",
+      "action": "COMMIT",
+      "score": 0.56,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "OAuth2 flows documented in /docs/auth/oauth2.md",
+      "action": "COMMIT",
+      "score": 0.633,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User owns the payments team alongside Sarah",
+      "action": "COMMIT",
+      "score": 0.958,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Payments service uses Stripe v3 API",
+      "action": "COMMIT",
+      "score": 0.758,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Stripe webhook secret rotated quarterly",
+      "action": "COMMIT",
+      "score": 0.988,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "PCI DSS compliance reviewed annually",
+      "action": "COMMIT",
+      "score": 0.659,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's tax accountant appointment is in February",
+      "action": "COMMIT",
+      "score": 0.99,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Flight status: Preferred seat is aisle",
+      "action": "COMMIT",
+      "score": 0.572,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Hotel preference: Marriott Bonvoy",
+      "action": "COMMIT",
+      "score": 0.967,
+      "type": "NO_INTERFERENCE"
+    },
+    {
+      "content": "Expense reports submitted by 5th of each month",
+      "action": "COMMIT",
+      "score": 0.626,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Team offsite planned for Q2 in Austin",
+      "action": "COMMIT",
+      "score": 0.949,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User lives in Austin, TX",
+      "action": "COMMIT",
+      "score": 0.867,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User recently moved to Seattle, WA",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Team size is 6 engineers",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Team expanded to 8 engineers after two new hires",
+      "action": "PARTITION",
+      "score": 1.0,
+      "type": "CONTRADICTORY"
+    },
+    {
+      "content": "Database is PostgreSQL 14.1",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Database upgraded to PostgreSQL 15.2",
+      "action": "PARTITION",
+      "score": 1.0,
+      "type": "CONTRADICTORY"
+    },
+    {
+      "content": "Deployment window is every Friday evening",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Deployment window changed to Tuesday and Thursday",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "SEMANTIC_OVERLAP"
+    },
+    {
+      "content": "User's manager is Bob Williams",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User's manager is now Alice Johnson after org restructure",
+      "action": "PARTITION",
+      "score": 1.0,
+      "type": "CONTRADICTORY"
+    },
+    {
+      "content": "Project uses Python 3.10",
+      "action": "COMMIT",
+      "score": 0.885,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Project migrated to Python 3.12 for performance improvements",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "API authentication uses JWT tokens",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "API authentication migrated to PASETO v4 tokens",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User's email is user@oldcompany.com",
+      "action": "COMMIT",
+      "score": 0.994,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's email changed to user@newcompany.com after acquisition",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Sprint velocity is 32 story points",
+      "action": "COMMIT",
+      "score": 1.0,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Sprint velocity improved to 45 story points after process changes",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Monthly AWS spend is around $8000",
+      "action": "COMMIT",
+      "score": 0.847,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Monthly AWS spend reduced to $5500 after optimization",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Redis cache version is 6.2",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Redis upgraded to version 7.0 with new data structures",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User's phone number is +1-512-555-0100",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's phone number changed to +1-206-555-0142",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Meeting room booking system is Robin",
+      "action": "COMMIT",
+      "score": 0.826,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Meeting room booking system switched to Condeco",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "On-call alert goes to PagerDuty",
+      "action": "COMMIT",
+      "score": 0.962,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "On-call alerts migrated from PagerDuty to OpsGenie",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Test environment uses SQLite for speed",
+      "action": "COMMIT",
+      "score": 0.661,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Test environment switched to PostgreSQL for consistency with prod",
+      "action": "COMMIT",
+      "score": 0.989,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Container orchestration is Docker Swarm",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Container orchestration migrated to Kubernetes",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Frontend build tool is Webpack 4",
+      "action": "COMMIT",
+      "score": 0.926,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Frontend build tool upgraded to Vite for faster builds",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User's car is a 2019 Honda Civic",
+      "action": "COMMIT",
+      "score": 0.975,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User bought a 2024 Tesla Model 3",
+      "action": "COMMIT",
+      "score": 0.998,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Office location is downtown at 100 Main St",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Office relocated to tech campus at 500 Innovation Way",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Primary cloud provider is GCP",
+      "action": "COMMIT",
+      "score": 0.973,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Primary cloud provider switched to AWS for unified tooling",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User likes Python programming",
+      "action": "COMMIT",
+      "score": 0.999,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User enjoys coding in Python",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Meeting is every Monday at 9am",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Weekly team standup happens Monday mornings at 9",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "User prefers dark mode UI",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Dark theme is the user's preferred UI setting",
+      "action": "PARTITION",
+      "score": 1.0,
+      "type": "SEMANTIC_OVERLAP"
+    },
+    {
+      "content": "Code review requires two approvals",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "PRs need at least 2 reviewer sign-offs before merge",
+      "action": "COMMIT",
+      "score": 0.984,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Documentation is written in Markdown format",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "All docs use Markdown for formatting",
+      "action": "PARTITION",
+      "score": 1.0,
+      "type": "SEMANTIC_OVERLAP"
+    },
+    {
+      "content": "Kubernetes cluster is named prod-us-east",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "The production Kubernetes cluster is called prod-us-east",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "Deployment uses blue-green strategy",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Blue-green deployments are used for zero-downtime releases",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "SEMANTIC_OVERLAP"
+    },
+    {
+      "content": "User's favorite programming language is Go",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Go is the preferred backend language for the user",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "TLS certificates are auto-renewed via Certbot",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "Certbot handles automatic TLS certificate renewal",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "User drinks coffee daily",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User has a daily coffee habit, usually two cups",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Feature flags are managed via LaunchDarkly",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "LaunchDarkly is used for feature flag management",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Secrets are stored in HashiCorp Vault",
+      "action": "PARTITION",
+      "score": 1.0,
+      "type": "CONTRADICTORY"
+    },
+    {
+      "content": "HashiCorp Vault manages all application secrets",
+      "action": "PARTITION",
+      "score": 1.0,
+      "type": "SEMANTIC_OVERLAP"
+    },
+    {
+      "content": "User uses VS Code as primary IDE",
+      "action": "PARTITION",
+      "score": 1.0,
+      "type": "CONTRADICTORY"
+    },
+    {
+      "content": "Primary development environment is Visual Studio Code",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Kafka is the event streaming platform",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Apache Kafka handles all event streaming for the platform",
+      "action": "MERGE",
+      "score": 1.0,
+      "type": "NEAR_DUPLICATE"
+    },
+    {
+      "content": "Load balancer is nginx",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "nginx serves as the load balancer in the stack",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User prefers morning meetings before 10am",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User hates early meetings and avoids anything before noon",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User works best alone without interruptions",
+      "action": "COMMIT",
+      "score": 0.987,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User thrives in collaborative open-office environments",
+      "action": "COMMIT",
+      "score": 0.996,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Remote work is preferred over in-office",
+      "action": "COMMIT",
+      "score": 0.871,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User prefers working in-office for better focus",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "User likes detailed verbose code comments",
+      "action": "COMMIT",
+      "score": 0.998,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User prefers self-documenting code with minimal comments",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Strict typing is always enforced in the codebase",
+      "action": "COMMIT",
+      "score": 0.652,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Dynamic typing is preferred for faster prototyping",
+      "action": "COMMIT",
+      "score": 0.974,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Team uses trunk-based development",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Team uses long-lived feature branches for development",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Microservices architecture is the standard",
+      "action": "COMMIT",
+      "score": 0.996,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "Monolithic architecture preferred for simplicity and cohesion",
+      "action": "COMMIT",
+      "score": 0.99,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "User is a morning person who starts at 7am",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "CONTRADICTORY"
+    },
+    {
+      "content": "User works late hours and rarely starts before 10am",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "CONTRADICTORY"
+    },
+    {
+      "content": "All code must have 100% test coverage",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Test coverage above 70% is considered sufficient",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "SQL databases preferred over NoSQL",
+      "action": "COMMIT",
+      "score": 0.659,
+      "type": "FAN_EFFECT"
+    },
+    {
+      "content": "NoSQL databases preferred for their flexible schema",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Auth service is written in Go 1.21",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Auth service repository is at github.com/company/auth-svc",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Auth service deployed on port 8443",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Auth service team is led by the user",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    },
+    {
+      "content": "Auth service handles 50k requests per minute at peak",
+      "action": "SUPERSEDE",
+      "score": 1.0,
+      "type": "TEMPORAL_SUPERSESSION"
+    }
+  ],
+  "intervention_examples": [
+    "[SUPERSEDE] \"Primary IDE is VS Code with Vim keybindings\"",
+    "[SUPERSEDE] \"Team lunch is every other Friday\"",
+    "[SUPERSEDE] \"User's LinkedIn is linkedin.com/in/rdev42\"",
+    "[SUPERSEDE] \"User enjoys board games on weekends\"",
+    "[SUPERSEDE] \"RFC template in Confluence TEAM space\""
+  ],
+  "guarded_wins_queries": [
+    "Where does the user live?",
+    "Which Python version does the project use?",
+    "What container orchestration platform is used?",
+    "What is the primary cloud provider?",
+    "What frontend build tool is used?"
+  ],
+  "raw_wins_queries": [
+    "What version of PostgreSQL is running in production?",
+    "What time does team standup happen?",
+    "What CI/CD system is used?",
+    "What is the code review approval requirement?",
+    "What secrets management system is used?"
+  ]
+}
